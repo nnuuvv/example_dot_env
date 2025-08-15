@@ -35,8 +35,8 @@ jobs:
           echo $VERSION
 
           docker build . --file Dockerfile -t "$IMAGE_ID":latest -t $IMAGE_ID:$VERSION
-          export $IMAGE_ID
-          export $VERSION
+          export IMAGE_ID
+          export VERSION
 
       - name: Log in to registry
         run: echo "${{ secrets.TOKEN }}" | docker login $(${{ forge.server_url }} | sed -E 's/^\s*.*:\/\///g') -u ${{ forge.actor }} --password-stdin
