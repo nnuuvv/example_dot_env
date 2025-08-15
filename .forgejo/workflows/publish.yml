@@ -47,7 +47,7 @@ jobs:
           echo "::set-env name=VERSION::$VERSION"
 
       - name: Log in to registry
-        run: echo "${{ forge.token }}" | docker login git.nuv.sh -u ${{ forge.actor }} --password-stdin
+        run: echo "${{ secrets.TOKEN }}" | docker login git.nuv.sh -u ${{ forge.actor }} --password-stdin
 
       - name: Push image to registry
         run: |
