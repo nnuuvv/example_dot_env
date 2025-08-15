@@ -21,7 +21,8 @@ jobs:
 
       - name: Build image
         run: |
-          IMAGE_ID=$(echo "${{ forge.server_url }}" | sed -E 's/^\s*.*:\/\///g')/${{ forge.repository }}
+          # cant use forge.server_url since the runner uses http on git:3000
+          IMAGE_ID=git.nuv.sh/${{ forge.repository }}
           echo $IMAGE_ID
 
           cd $(echo "${{ forge.repository }}" | tr '/' '\n' | tail -n 1)
