@@ -39,7 +39,7 @@ jobs:
           export VERSION
 
       - name: Log in to registry
-        run: echo "${{ secrets.TOKEN }}" | docker login $(${{ forge.server_url }} | sed -E 's/^\s*.*:\/\///g') -u ${{ forge.actor }} --password-stdin
+        run: echo "${{ secrets.TOKEN }}" | docker login $(echo "${{ forge.server_url }}" | sed -E 's/^\s*.*:\/\///g') -u ${{ forge.actor }} --password-stdin
 
       - name: Push image to registry
         run: docker push $IMAGE_ID:$VERSION && docker push $IMAGE_ID:latest
