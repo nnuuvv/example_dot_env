@@ -45,4 +45,8 @@ jobs:
         run: echo "${{ forge.token }}" | docker login git.nuv.sh -u ${{ forge.actor }} --password-stdin
 
       - name: Push image to registry
-        run: docker push $IMAGE_ID:$VERSION && docker push $IMAGE_ID:latest
+        run: |
+          echo $IMAGE_ID
+          echo $VERSION
+          docker push $IMAGE_ID:$VERSION 
+          docker push $IMAGE_ID:latest
