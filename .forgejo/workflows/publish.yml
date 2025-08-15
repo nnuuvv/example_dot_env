@@ -9,7 +9,7 @@ jobs:
   publish:
     runs-on: docker-cli
     container:
-      image: dind
+      image: docker:dind
     steps:
       - name: Add git
         run: apk add git
