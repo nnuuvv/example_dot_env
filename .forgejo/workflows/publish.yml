@@ -9,8 +9,9 @@ jobs:
   publish:
     runs-on: docker-cli
     permissions:
-      package: write
       contents: read
+      package: write
+      id-token: write
     container:
       image: docker:dind
     steps:
