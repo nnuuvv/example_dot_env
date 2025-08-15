@@ -38,8 +38,11 @@ jobs:
           echo $VERSION
 
           docker build . --file Dockerfile -t "$IMAGE_ID":latest -t $IMAGE_ID:$VERSION
+
           export IMAGE_ID
+          echo "::set-env name=IMAGE_ID::$IMAGE_ID"
           export VERSION
+          echo "::set-env name=VERSION::$VERSION"
 
       - name: Log in to registry
         run: echo "${{ forge.token }}" | docker login git.nuv.sh -u ${{ forge.actor }} --password-stdin
