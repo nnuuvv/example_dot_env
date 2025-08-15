@@ -6,10 +6,12 @@ Run using:
 ```sh
 docker run -it --mount type=bind,src=.,dst=/app/data git.nuv.sh/nuv/example_dot_env:latest
 ```
+turns
 .env
 ```.sh
 SOME_VARIABLE=some_secret_key
 ```
+into
 example.env
 ```sh
 SOME_VARIABLE=
