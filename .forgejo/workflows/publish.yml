@@ -1,0 +1,42 @@
+name: publish
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: docker-cli
+    container:
+      image: dind
+    steps:
+      - name: Add git
+        run: apk add git
+      - name: Checkout repository
+        run: git clone --branch ${{ forge.ref_name }} ${{ forge.server_url }}/${{ forge.repository }}.git
+
+      - name: Run gleam build
+        run: |
+          IMAGE_ID=$(${{ forge.server_url }} | sed -E 's/^\s*.*:\/\///g')/${{ forge.repository }}
+
+          cd ${ ${{ forge.repository }}##*/} 
+          # ## <-- greedy front trim
+          # *  <-- matches anything
+          # /  <-- until the last '/'
+
+          # strip git ref prefix from version
+          VERSION=$(echo "${{ forge.ref }}" | sed -e 's,.*/\(.*\),\1,')
+
+          # strip "v" prefix from tag name
+          [["${{ forge.ref }}" == "refs/tags/"*]] && VERSION=$(echo $VERSION | sed -e 's/^v//')
+
+          docker build . --file Dockerfile -t "$IMAGE_ID":latest -t $IMAGE_ID:$VERSION
+          export $IMAGE_ID
+          export $VERSION
+
+      - name: Log in to registry
+        run: echo "${{ secrets.TOKEN }}" | docker login $(${{ forge.server_url }} | sed -E 's/^\s*.*:\/\///g') -u ${{ forge.actor }} --password-stdin
+
+      - name: Push image to registry
+        run: docker push $IMAGE_ID:$VERSION && docker push $IMAGE_ID:latest
