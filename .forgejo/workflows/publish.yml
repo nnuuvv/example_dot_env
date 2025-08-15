@@ -18,7 +18,7 @@ jobs:
 
       - name: Build image
         run: |
-          IMAGE_ID=$(${{ forge.server_url }} | sed -E 's/^\s*.*:\/\///g')/${{ forge.repository }}
+          IMAGE_ID=$(echo "${{ forge.server_url }}" | sed -E 's/^\s*.*:\/\///g')/${{ forge.repository }}
           echo $IMAGE_ID
 
           cd $(echo "${{ forge.repository }}" | tr '/' '\n' | tail -n 1)
@@ -31,7 +31,7 @@ jobs:
           echo $VERSION
 
           # strip "v" prefix from tag name
-          [["${{ forge.ref }}" == "refs/tags/"*]] && VERSION=$(echo $VERSION | sed -e 's/^v//')
+          [[ "${{ forge.ref }}" == "refs/tags/"* ]] && VERSION=$(echo $VERSION | sed -e 's/^v//')
           echo $VERSION
 
           docker build . --file Dockerfile -t "$IMAGE_ID":latest -t $IMAGE_ID:$VERSION
