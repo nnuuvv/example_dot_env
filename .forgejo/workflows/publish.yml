@@ -8,6 +8,9 @@ on:
 jobs:
   publish:
     runs-on: docker-cli
+    permissions:
+      package: write
+      contents: read
     container:
       image: docker:dind
     steps:
@@ -39,7 +42,7 @@ jobs:
           export VERSION
 
       - name: Log in to registry
-        run: echo "${{ secrets.TOKEN }}" | docker login git.nuv.sh -u ${{ forge.actor }} --password-stdin
+        run: echo "${{ forge.token }}" | docker login git.nuv.sh -u ${{ forge.actor }} --password-stdin
 
       - name: Push image to registry
         run: docker push $IMAGE_ID:$VERSION && docker push $IMAGE_ID:latest
